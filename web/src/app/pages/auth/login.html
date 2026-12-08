@@ -1,0 +1,188 @@
+
+<!--<app-floating-configurator />-->
+
+<div
+    class="flex min-h-screen min-w-0 items-center justify-center overflow-x-hidden bg-surface-50 px-4 py-8 dark:bg-surface-950"
+>
+    <div class="flex w-full flex-col items-center justify-center">
+
+        <!-- Contour dégradé de la carte -->
+        <div
+            class="w-full min-w-0 p-1"
+            style="
+                max-width: 568px;
+                border-radius: 36px;
+                background: linear-gradient(
+                    180deg,
+                    var(--primary-color) 10%,
+                    rgba(33, 150, 243, 0) 45%
+                );
+            "
+        >
+
+            <!-- Carte de connexion -->
+            <div
+                class="w-full bg-surface-0 px-6 py-10 dark:bg-surface-900 sm:px-12 sm:py-14"
+                style="border-radius: 32px"
+            >
+
+                <!-- En-tête -->
+                <div class="mb-8 text-center">
+
+                    <svg viewBox="0 0 54 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="mx-auto mb-3 w-16 shrink-0" aria-label="Logo DermaPharm AI" role="img">
+                        <defs>
+                            <linearGradient id="dp-orange-auth" x1="4" y1="2" x2="50" y2="38" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#FFB52E" />
+                                <stop offset="50%" stop-color="#FF7900" />
+                                <stop offset="100%" stop-color="#E94B00" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M18 2C18 2 5 16.5 5 25A13 13 0 0 0 31 25C31 16.5 18 2 18 2Z" fill="url(#dp-orange-auth)" />
+                        <path d="M15.5 17.5H20.5V22.5H25.5V27.5H20.5V32.5H15.5V27.5H10.5V22.5H15.5Z" fill="#ffffff" />
+                        <path d="M31 33L38 25L44 28L50 13" stroke="url(#dp-orange-auth)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                        <circle cx="38" cy="25" r="2.6" fill="#FF9A00" />
+                        <circle cx="44" cy="28" r="2.6" fill="#FF9A00" />
+                        <circle cx="50" cy="13" r="3.2" fill="#E94B00" />
+                    </svg>
+                    <div class="mb-6 text-lg font-semibold text-surface-900 dark:text-surface-0">DermaPharm <span class="text-primary">AI</span></div>
+
+                    <h1 class="mb-2 mt-0 text-3xl font-semibold text-surface-900 dark:text-surface-0">
+                        Bienvenue !
+                    </h1>
+
+                    <p class="m-0 text-sm text-surface-500">
+                        Connectez-vous à votre compte pour continuer.
+                    </p>
+
+                </div>
+
+                <!-- Formulaire de connexion -->
+                <form
+                    [formGroup]="loginForm"
+                    (ngSubmit)="onSubmit()"
+                    class="flex flex-col gap-5"
+                >
+
+                    <!-- Adresse e-mail -->
+                    <div class="flex flex-col gap-2">
+
+                        <label
+                            for="email"
+                            class="text-sm font-semibold text-surface-700 dark:text-surface-200"
+                        >
+                            Adresse e-mail
+                        </label>
+
+                        <input
+                            pInputText
+                            id="email"
+                            type="email"
+                            formControlName="email"
+                            autocomplete="username"
+                            placeholder="nom@entreprise.com"
+                            class="w-full"
+                            [invalid]="isInvalid('email')"
+                        />
+
+                        @if (isInvalid('email')) {
+                            <small class="text-red-500">
+                                @if (loginForm.controls.email.hasError('required')) {
+                                    L'adresse e-mail est obligatoire.
+                                } @else {
+                                    Saisissez une adresse e-mail valide.
+                                }
+                            </small>
+                        }
+
+                    </div>
+
+                    <!-- Mot de passe -->
+                    <div class="flex flex-col gap-2">
+
+                        <label
+                            for="password"
+                            class="text-sm font-semibold text-surface-700 dark:text-surface-200"
+                        >
+                            Mot de passe
+                        </label>
+
+                        <p-password
+                            formControlName="password"
+                            inputId="password"
+                            autocomplete="current-password"
+                            placeholder="Entrez votre mot de passe"
+                            [feedback]="false"
+                            [toggleMask]="true"
+                            [fluid]="true"
+                            [invalid]="isInvalid('password')"
+                            styleClass="w-full"
+                            inputStyleClass="w-full"
+                        />
+
+                        @if (isInvalid('password')) {
+                            <small class="text-red-500">
+                                Le mot de passe est obligatoire.
+                            </small>
+                        }
+
+                    </div>
+
+                    <!-- Se souvenir de moi / Mot de passe oublié -->
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+
+                        <div class="flex items-center gap-2">
+                            <p-checkbox
+                                formControlName="rememberMe"
+                                inputId="rememberMe"
+                                [binary]="true"
+                            />
+                            <label
+                                for="rememberMe"
+                                class="cursor-pointer text-sm text-surface-700 dark:text-surface-200"
+                            >
+                                Se souvenir de moi
+                            </label>
+                        </div>
+
+                        <a
+                            routerLink="/forgot-password"
+                            class="cursor-pointer text-sm font-semibold text-primary no-underline hover:underline"
+                        >
+                            Mot de passe oublié ?
+                        </a>
+
+                    </div>
+
+                    <!-- Bouton de connexion -->
+                    <button
+                        pButton
+                        type="submit"
+                        class="mt-2 !w-full !justify-center !rounded-xl !py-3 !font-semibold"
+                        [disabled]="loading()"
+                    >
+                        @if (loading()) {
+                            <i class="pi pi-spin pi-spinner"></i>
+                            <span>Connexion en cours...</span>
+                        } @else {
+                            <span>Se connecter</span>
+                            <i class="pi pi-arrow-right"></i>
+                        }
+                    </button>
+
+                </form>
+
+                <!-- Lien d'inscription -->
+                <p class="mb-0 mt-12 text-center text-sm text-surface-500">
+                    Vous n'avez pas de compte ?
+                    <a
+                        routerLink="/register"
+                        class="cursor-pointer font-semibold text-primary no-underline hover:underline"
+                    >
+                        S'inscrire
+                    </a>
+                </p>
+
+            </div>
+        </div>
+    </div>
+</div>
