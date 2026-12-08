@@ -1,0 +1,22 @@
+# Déploiement du frontend Angular (dossier web/) sur Netlify
+[build]
+  base = "web"
+  command = "npm run build"
+  publish = "dist/sakai-ng/browser"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Les appels à l'API sont transmis à l'API Python hébergée sur Render.
+# Remplacez l'adresse si le service Render porte un autre nom.
+[[redirects]]
+  from = "/api/*"
+  to = "https://analyse-numerique-api.onrender.com/api/:splat"
+  status = 200
+  force = true
+
+# Application monopage : toutes les autres adresses servent index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

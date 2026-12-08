@@ -64,6 +64,32 @@ npm start
 Ouvrir http://localhost:4200. L'adresse de l'API se règle dans `web/src/environments/environment.ts`
 (`apiUrl: 'http://localhost:8000/api'`).
 
+## Déploiement en ligne
+
+Le frontend se déploie sur **Netlify** et l'API Python sur **Render** (Netlify ne peut pas exécuter
+une API Python). Netlify transmet les appels `/api/*` à Render : le site et l'API semblent n'en faire qu'un.
+
+```
+navigateur ──► Netlify (site Angular)  ──/api/*──►  Render (API FastAPI)
+```
+
+### 1. API Python sur Render
+
+1. Sur https://render.com, **New → Blueprint**, puis choisir ce dépôt GitHub.
+2. Render lit `render.yaml` et crée le service `analyse-numerique-api` (offre gratuite).
+3. Une fois déployé, vérifier https://analyse-numerique-api.onrender.com/api/sante.
+
+Si Render donne une autre adresse au service, la reporter dans `netlify.toml` (ligne `to = …`).
+Sur l'offre gratuite, le service s'endort après 15 minutes d'inactivité : le premier appel suivant
+prend alors 30 à 60 secondes.
+
+### 2. Site Angular sur Netlify
+
+1. Sur https://app.netlify.com, **Add new site → Import an existing project**, puis choisir ce dépôt GitHub.
+2. Netlify lit `netlify.toml` : dossier `web`, commande `npm run build`, publication de
+   `dist/sakai-ng/browser`. Il n'y a rien à saisir.
+3. Cliquer sur **Deploy**. Chaque `git push` sur `main` redéploie ensuite le site automatiquement.
+
 ## Routes de l'API
 
 | Méthode | Route | Rôle |

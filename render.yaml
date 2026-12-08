@@ -1,0 +1,16 @@
+# Déploiement de l'API Python (dossier backend/) sur Render — Blueprint
+services:
+  - type: web
+    name: analyse-numerique-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn api.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/sante
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      # Adresses autorisées à appeler l'API directement (séparées par des virgules)
+      - key: ALLOWED_ORIGINS
+        value: "http://localhost:4200"

@@ -3,6 +3,7 @@
 Lancement :  uvicorn api.main:app --reload --port 8000   (depuis le dossier backend/)
 Documentation interactive : http://localhost:8000/docs
 """
+import os
 from typing import Literal, Optional
 
 import numpy as np
@@ -23,7 +24,10 @@ app = FastAPI(
 )
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:4200", "http://127.0.0.1:4200"],
+    # Origines autorisées : variable d'environnement ALLOWED_ORIGINS (séparées par des virgules).
+    # En production derrière Netlify, les appels passent par le proxy /api et ne sont pas concernés.
+    allow_origins=[o.strip() for o in os.getenv(
+        "ALLOWED_ORIGINS", "http://localhost:4200,http://127.0.0.1:4200").split(",") if o.strip()],
     allow_methods=["*"],
     allow_headers=["*"],
 )
