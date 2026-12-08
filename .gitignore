@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Angular
+web/node_modules/
+web/dist/
+web/.angular/
+
+# Divers
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,100 @@
+# Analyse Numérique Matricielle
+
+Application web qui implémente les algorithmes du cours **Analyse Numérique Matricielle**
+du Pr. TEMGOUA Etienne (M1 Data Sciences).
+
+- **`backend/` — API REST en Python ([FastAPI](https://fastapi.tiangolo.com/))**. Elle contient tous
+  les algorithmes, codés à la main en suivant les pseudo-codes du polycopié (paquet `anm`).
+- **`web/` — frontend Angular 21 basé sur le template [Sakai](https://sakai.primeng.org/)
+  (PrimeNG + Tailwind)**. Pour chaque méthode, on saisit les données sur une page **Données** ;
+  le calcul ouvre une page **Résultats** avec des indicateurs clés, des onglets, le retour
+  « Modifier les données » et l'impression.
+
+```
+app-analyse-numerique/
+├── backend/
+│   ├── anm/                    algorithmes du cours
+│   │   ├── triangulaires.py    descente, remontée, inverse triangulaire (Alg. 1–3)
+│   │   ├── directes.py         Gauss (Alg. 4 + pivot partiel), LU (Alg. 5), PA = LU,
+│   │   │                       Cholesky (Alg. 6), QR Gram-Schmidt et Householder (Alg. 7)
+│   │   ├── moindres_carres.py  équation normale, méthode QR, régression
+│   │   ├── iteratives.py       Jacobi (Alg. 9), Gauss-Seidel (Alg. 10), gradient (Alg. 11),
+│   │   │                       gradient conjugué (Alg. 13) et préconditionné (Alg. 15)
+│   │   ├── normes.py           ‖·‖₁, ‖·‖₂, ‖·‖∞, Frobenius, ρ(A), κ(A)
+│   │   └── exemples.py         laplacien discret, exemples du polycopié
+│   ├── api/main.py             routes REST
+│   └── tests/                  tests pytest (algorithmes + API)
+└── web/                        application Angular (Sakai)
+    └── src/app/
+        ├── layout/             barre du haut, menu latéral, pied de page (Sakai)
+        ├── models/             types des réponses de l'API
+        └── pages/
+            ├── service/service/analyse.service.ts          appels à l'API Python
+            ├── service/service/session-calculs.service.ts  dernière saisie et dernier résultat
+            └── analyse/
+                ├── composants/  en-tête, saisie de matrice, tableau, indicateurs, graphique…
+                ├── accueil/     tableau de bord
+                └── <module>/    <module>-saisie.ts (Données) et <module>-resultat.ts (Résultats)
+```
+
+## Lancer le projet
+
+### 1. API Python (port 8000)
+
+```bash
+cd backend
+python -m venv .venv
+.venv\Scripts\activate          # Linux / macOS : source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn api.main:app --reload --port 8000
+```
+
+Documentation interactive de l'API (Swagger) : http://localhost:8000/docs
+
+### 2. Frontend Angular (port 4200)
+
+Dans un second terminal :
+
+```bash
+cd web
+npm install
+npm start
+```
+
+Ouvrir http://localhost:4200. L'adresse de l'API se règle dans `web/src/environments/environment.ts`
+(`apiUrl: 'http://localhost:8000/api'`).
+
+## Routes de l'API
+
+| Méthode | Route | Rôle |
+|---|---|---|
+| GET  | `/api/sante` | état de l'API |
+| GET  | `/api/exemples` | matrices prédéfinies du cours |
+| POST | `/api/diagnostic` | propriétés, normes, spectre, κ₂, méthode conseillée |
+| GET  | `/api/perturbation` | exemple 4.3.1 (sensibilité aux perturbations) |
+| POST | `/api/triangulaire` | descente / remontée |
+| POST | `/api/gauss` | élimination de Gauss avec étapes `[A⁽ᵏ⁾ \| b⁽ᵏ⁾]` |
+| POST | `/api/lu` | PA = LU ou A = LU, puis résolution |
+| POST | `/api/cholesky` | A = BBᵀ, puis résolution |
+| POST | `/api/qr` | QR (Householder ou Gram-Schmidt) |
+| GET  | `/api/qr/stabilite?n=10` | perte d'orthogonalité sur la matrice de Hilbert |
+| POST | `/api/moindres-carres` | régression polynomiale (QR et équation normale) |
+| POST | `/api/iteratives` | Jacobi, Gauss-Seidel, gradient, gradient conjugué |
+| POST | `/api/chaleur` | équation de la chaleur −u″ = f |
+
+## Tests
+
+```bash
+cd backend
+pip install -r requirements-dev.txt
+pytest -q
+```
+
+Les tests comparent chaque algorithme à NumPy, vérifient les routes de l'API et contrôlent les
+exemples du cours. Ils vérifient en particulier :
+- la solution `(1,1,1,1)` de l'exemple 4.3.1 ;
+- les valeurs propres `1, 3, −5` de l'exercice 1.3.1 ;
+- la formule du conditionnement du laplacien (exemple 4.3.2) ;
+- la convergence du gradient conjugué en au plus `n` itérations.
+
+> Dans l'exemple 4.3.1, le polycopié indique `x′₁ = −2.31` ; la valeur exacte est `−2.34`.

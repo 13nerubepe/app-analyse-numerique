@@ -4,8 +4,8 @@ import { Component } from '@angular/core';
     standalone: true,
     selector: 'app-footer',
     template: `<div class="layout-footer">
-        <span class="font-bold text-primary">DermaPharm AI</span>
-        <span class="text-muted-color">· Intelligence artificielle pour la dermatologie et la pharma · © {{ annee }}</span>
+        <span class="font-bold text-primary">Analyse Numérique Matricielle</span>
+        <span class="text-muted-color">· Cours du Pr. TEMGOUA Etienne · Angular + API Python · © {{ annee }}</span>
     </div>`
 })
 export class AppFooter {

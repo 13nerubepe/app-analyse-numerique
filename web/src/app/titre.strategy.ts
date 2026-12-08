@@ -2,8 +2,8 @@ import { Injectable, inject } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { RouterStateSnapshot, TitleStrategy } from '@angular/router';
 
-export const NOM_APPLICATION = 'DermaPharm AI';
-const TITRE_PAR_DEFAUT = `${NOM_APPLICATION} – IA pour la dermatologie et la pharma`;
+export const NOM_APPLICATION = 'Analyse Numérique Matricielle';
+const TITRE_PAR_DEFAUT = `${NOM_APPLICATION} – Pr. TEMGOUA`;
 
 @Injectable({ providedIn: 'root' })
 export class TitreStrategy extends TitleStrategy {

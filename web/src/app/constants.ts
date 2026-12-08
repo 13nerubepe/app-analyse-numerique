@@ -1,7 +1,14 @@
+// Adresses des modules de l'application (une page « Données » et une page « Résultats » par module)
 export const AppConstantRoute = {
-    Profil_PATH: 'profil',
-    Register_PATH: 'register',
-    APropos_PATH: 'a-propos',
-    Classification_PATH: 'classification-images',
-    Prevision_PATH: 'prevision-merck',
-}
+    Accueil_PATH: 'accueil',
+    Normes_PATH: 'normes',
+    Triangulaires_PATH: 'triangulaires',
+    Gauss_PATH: 'gauss',
+    LU_PATH: 'lu',
+    Cholesky_PATH: 'cholesky',
+    QR_PATH: 'qr',
+    MoindresCarres_PATH: 'moindres-carres',
+    Iteratives_PATH: 'iteratives',
+    Chaleur_PATH: 'chaleur',
+    Resultat_PATH: 'resultat',
+};

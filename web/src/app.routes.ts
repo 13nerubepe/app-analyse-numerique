@@ -2,56 +2,131 @@ import { Routes } from '@angular/router';
 import { AppLayout } from './app/layout/component/app.layout';
 import { Notfound } from './app/pages/notfound/notfound';
 import { AppConstantRoute } from '@/app/constants';
-import { authGuard } from '@/app/pages/service/service/auth.guard';
 
-// DermaPharm AI – Projet Deep Learning (M2 DS) : uniquement les deux modules et le compte utilisateur
+// Analyse Numérique Matricielle : pour chaque module, une page « Données » (/<module>)
+// et une page « Résultats » (/<module>/resultat) ouverte après le calcul.
 export const appRoutes: Routes = [
     {
         path: '',
         component: AppLayout,
-        // canActivate: [authGuard],
         children: [
-            // Page d'accueil : présentation du projet
-            { path: '', pathMatch: 'full', redirectTo: AppConstantRoute.APropos_PATH },
+            { path: '', pathMatch: 'full', redirectTo: AppConstantRoute.Accueil_PATH },
             {
-                path: AppConstantRoute.APropos_PATH,
-                title: 'À propos du projet',
-                loadComponent: () => import('./app/pages/deep-learning/a-propos/a-propos').then((c) => c.AProposComponent),
-                data: { breadcrumb: 'À propos' },
+                path: AppConstantRoute.Accueil_PATH,
+                title: 'Tableau de bord',
+                loadComponent: () => import('./app/pages/analyse/accueil/accueil').then((c) => c.AccueilComponent),
+                data: { breadcrumb: 'Accueil' }
             },
-
-            // Module 1 : classification d'images de maladies de peau (CNN)
-            { path: AppConstantRoute.Classification_PATH, pathMatch: 'full', redirectTo: `${AppConstantRoute.Classification_PATH}/prediction` },
             {
-                path: `${AppConstantRoute.Classification_PATH}/:section`,       // prediction, historique, performance, comparaison, graphiques
-                title: "Classification d'images",
-                loadComponent: () => import('./app/pages/deep-learning/classification/classification').then((c) => c.ClassificationComponent),
-                data: { breadcrumb: 'Classification' },
+                path: 'normes',
+                title: 'Normes & conditionnement',
+                loadComponent: () => import('./app/pages/analyse/normes/normes-saisie').then((c) => c.NormesSaisie),
+                data: { breadcrumb: 'Normes & conditionnement' }
             },
-            // Module 2 : prévision du cours de Merck sur 20 jours (NeuralProphet)
-            { path: AppConstantRoute.Prevision_PATH, pathMatch: 'full', redirectTo: `${AppConstantRoute.Prevision_PATH}/prevision` },
             {
-                path: `${AppConstantRoute.Prevision_PATH}/:section`,            // prevision, fiabilite, tableau
-                title: 'Prévision Merck',
-                loadComponent: () => import('./app/pages/deep-learning/prevision/prevision').then((c) => c.PrevisionComponent),
-                data: { breadcrumb: 'Prévision' },
+                path: `normes/${AppConstantRoute.Resultat_PATH}`,
+                title: 'Résultats · Normes & conditionnement',
+                loadComponent: () => import('./app/pages/analyse/normes/normes-resultat').then((c) => c.NormesResultat),
+                data: { breadcrumb: 'Résultats' }
             },
-            // Compte utilisateur
             {
-                path: AppConstantRoute.Profil_PATH,
-                title: 'Profil',
-                loadComponent: () => import('./app/pages/auth/profile').then((c) => c.Profile),
-                data: { breadcrumb: 'Profil' },
+                path: 'triangulaires',
+                title: 'Systèmes triangulaires',
+                loadComponent: () => import('./app/pages/analyse/triangulaires/triangulaires-saisie').then((c) => c.TriangulairesSaisie),
+                data: { breadcrumb: 'Systèmes triangulaires' }
+            },
+            {
+                path: `triangulaires/${AppConstantRoute.Resultat_PATH}`,
+                title: 'Résultats · Systèmes triangulaires',
+                loadComponent: () => import('./app/pages/analyse/triangulaires/triangulaires-resultat').then((c) => c.TriangulairesResultat),
+                data: { breadcrumb: 'Résultats' }
+            },
+            {
+                path: 'gauss',
+                title: 'Pivot de Gauss',
+                loadComponent: () => import('./app/pages/analyse/gauss/gauss-saisie').then((c) => c.GaussSaisie),
+                data: { breadcrumb: 'Pivot de Gauss' }
+            },
+            {
+                path: `gauss/${AppConstantRoute.Resultat_PATH}`,
+                title: 'Résultats · Pivot de Gauss',
+                loadComponent: () => import('./app/pages/analyse/gauss/gauss-resultat').then((c) => c.GaussResultat),
+                data: { breadcrumb: 'Résultats' }
+            },
+            {
+                path: 'lu',
+                title: 'Décomposition LU',
+                loadComponent: () => import('./app/pages/analyse/lu/lu-saisie').then((c) => c.LuSaisie),
+                data: { breadcrumb: 'Décomposition LU' }
+            },
+            {
+                path: `lu/${AppConstantRoute.Resultat_PATH}`,
+                title: 'Résultats · Décomposition LU',
+                loadComponent: () => import('./app/pages/analyse/lu/lu-resultat').then((c) => c.LuResultat),
+                data: { breadcrumb: 'Résultats' }
+            },
+            {
+                path: 'cholesky',
+                title: 'Cholesky',
+                loadComponent: () => import('./app/pages/analyse/cholesky/cholesky-saisie').then((c) => c.CholeskySaisie),
+                data: { breadcrumb: 'Cholesky' }
+            },
+            {
+                path: `cholesky/${AppConstantRoute.Resultat_PATH}`,
+                title: 'Résultats · Cholesky',
+                loadComponent: () => import('./app/pages/analyse/cholesky/cholesky-resultat').then((c) => c.CholeskyResultat),
+                data: { breadcrumb: 'Résultats' }
+            },
+            {
+                path: 'qr',
+                title: 'Décomposition QR',
+                loadComponent: () => import('./app/pages/analyse/qr/qr-saisie').then((c) => c.QrSaisie),
+                data: { breadcrumb: 'Décomposition QR' }
+            },
+            {
+                path: `qr/${AppConstantRoute.Resultat_PATH}`,
+                title: 'Résultats · Décomposition QR',
+                loadComponent: () => import('./app/pages/analyse/qr/qr-resultat').then((c) => c.QrResultat),
+                data: { breadcrumb: 'Résultats' }
+            },
+            {
+                path: 'moindres-carres',
+                title: 'Moindres carrés',
+                loadComponent: () => import('./app/pages/analyse/moindres-carres/moindres-carres-saisie').then((c) => c.MoindresCarresSaisie),
+                data: { breadcrumb: 'Moindres carrés' }
+            },
+            {
+                path: `moindres-carres/${AppConstantRoute.Resultat_PATH}`,
+                title: 'Résultats · Moindres carrés',
+                loadComponent: () => import('./app/pages/analyse/moindres-carres/moindres-carres-resultat').then((c) => c.MoindresCarresResultat),
+                data: { breadcrumb: 'Résultats' }
+            },
+            {
+                path: 'iteratives',
+                title: 'Méthodes itératives',
+                loadComponent: () => import('./app/pages/analyse/iteratives/iteratives-saisie').then((c) => c.IterativesSaisie),
+                data: { breadcrumb: 'Méthodes itératives' }
+            },
+            {
+                path: `iteratives/${AppConstantRoute.Resultat_PATH}`,
+                title: 'Résultats · Méthodes itératives',
+                loadComponent: () => import('./app/pages/analyse/iteratives/iteratives-resultat').then((c) => c.IterativesResultat),
+                data: { breadcrumb: 'Résultats' }
+            },
+            {
+                path: 'chaleur',
+                title: 'Équation de la chaleur',
+                loadComponent: () => import('./app/pages/analyse/chaleur/chaleur-saisie').then((c) => c.ChaleurSaisie),
+                data: { breadcrumb: 'Équation de la chaleur' }
+            },
+            {
+                path: `chaleur/${AppConstantRoute.Resultat_PATH}`,
+                title: 'Résultats · Équation de la chaleur',
+                loadComponent: () => import('./app/pages/analyse/chaleur/chaleur-resultat').then((c) => c.ChaleurResultat),
+                data: { breadcrumb: 'Résultats' }
             },
         ]
     },
     { path: 'notfound', component: Notfound, title: 'Page introuvable' },
-    {
-        path: AppConstantRoute.Register_PATH,
-        title: 'Inscription',
-        loadComponent: () => import('./app/pages/auth/register').then((c) => c.Register),
-        data: { breadcrumb: 'Register' },
-    },
-    { path: 'auth', loadChildren: () => import('./app/pages/auth/auth.routes') },
     { path: '**', redirectTo: '/notfound' }
 ];
