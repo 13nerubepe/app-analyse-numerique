@@ -32,7 +32,8 @@ app-analyse-numerique/
             ├── service/service/session-calculs.service.ts  dernière saisie et dernier résultat
             └── analyse/
                 ├── composants/  en-tête, saisie de matrice, tableau, indicateurs, graphique…
-                ├── accueil/     tableau de bord
+                ├── accueil/     tableau de bord (une carte par méthode)
+                ├── explication/ page d'explication simple et détaillée de chaque méthode
                 └── <module>/    <module>-saisie.ts (Données) et <module>-resultat.ts (Résultats)
 ```
 

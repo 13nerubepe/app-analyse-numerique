@@ -1,11 +1,12 @@
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { ButtonDirective } from 'primeng/button';
 
 // En-tête d'un module : icône, titre, étapes « Données → Résultats » et actions (boutons projetés)
 @Component({
     selector: 'app-entete-module',
     standalone: true,
-    imports: [RouterLink],
+    imports: [RouterLink, ButtonDirective],
     template: `
         <div class="card !mb-0 flex flex-col gap-5">
             <div class="flex flex-wrap items-start justify-between gap-4">
@@ -18,7 +19,10 @@ import { RouterLink } from '@angular/router';
                         <h1 class="!m-0 !text-xl !font-semibold">{{ titre() }}</h1>
                     </div>
                 </div>
-                <div class="flex flex-wrap gap-2"><ng-content /></div>
+                <div class="flex flex-wrap gap-2">
+                    <a pButton [routerLink]="['/explication', module()]" icon="pi pi-book" label="Explication" severity="secondary" [text]="true"></a>
+                    <ng-content />
+                </div>
             </div>
 
             <!-- Étapes : 1 Données → 2 Résultats -->

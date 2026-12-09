@@ -18,6 +18,12 @@ export const appRoutes: Routes = [
                 data: { breadcrumb: 'Accueil' }
             },
             {
+                path: 'explication/:module',
+                title: 'Explication',
+                loadComponent: () => import('./app/pages/analyse/explication/explication').then((c) => c.ExplicationComponent),
+                data: { breadcrumb: 'Explication' }
+            },
+            {
                 path: 'normes',
                 title: 'Normes & conditionnement',
                 loadComponent: () => import('./app/pages/analyse/normes/normes-saisie').then((c) => c.NormesSaisie),
