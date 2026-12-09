@@ -1,7 +1,7 @@
 """anm — Analyse Numérique Matricielle.
 
-Implémentation des algorithmes du cours « Analyse Numérique Matricielle »
-(Pr. TEMGOUA Etienne) : systèmes triangulaires, Gauss, LU, Cholesky, QR,
+Implémentation des algorithmes d'analyse numérique matricielle :
+systèmes triangulaires, Gauss, LU, Cholesky, QR,
 moindres carrés, Jacobi, Gauss-Seidel, gradient et gradient conjugué.
 """
 from .triangulaires import descente, remontee, inverse_triangulaire_inferieure

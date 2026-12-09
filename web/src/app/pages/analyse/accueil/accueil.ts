@@ -16,10 +16,10 @@ interface CarteModule { section: string; titre: string; lien: string; icone: str
             <div class="card !mb-0 overflow-hidden">
                 <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
                     <div class="flex max-w-3xl flex-col gap-3">
-                        <span class="text-xs font-semibold uppercase tracking-wide text-primary">Cours M1 Data Sciences · Pr. TEMGOUA Etienne</span>
+                        <span class="text-xs font-semibold uppercase tracking-wide text-primary">Algèbre linéaire numérique</span>
                         <h1 class="!m-0 !text-3xl !font-semibold">Analyse Numérique <span class="text-primary">Matricielle</span></h1>
                         <p class="!m-0 text-muted-color">
-                            Les algorithmes du cours, de façon interactive : saisissez vos matrices, suivez chaque étape du pivot de Gauss,
+                            Les algorithmes d'analyse numérique matricielle, de façon interactive : saisissez vos matrices, suivez chaque étape du pivot de Gauss,
                             comparez la convergence des méthodes itératives. Les calculs sont faits par une API REST en Python.
                         </p>
                         <div>

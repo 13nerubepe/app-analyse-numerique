@@ -1,7 +1,6 @@
 # Analyse Numérique Matricielle
 
-Application web qui implémente les algorithmes du cours **Analyse Numérique Matricielle**
-du Pr. TEMGOUA Etienne (M1 Data Sciences).
+Application web qui implémente les algorithmes d'**analyse numérique matricielle**.
 
 - **`backend/` — API REST en Python ([FastAPI](https://fastapi.tiangolo.com/))**. Elle contient tous
   les algorithmes, codés à la main en suivant les pseudo-codes du polycopié (paquet `anm`).

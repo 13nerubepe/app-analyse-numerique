@@ -1,4 +1,4 @@
-"""API REST — Analyse Numérique Matricielle (cours du Pr. TEMGOUA).
+"""API REST — Analyse Numérique Matricielle.
 
 Lancement :  uvicorn api.main:app --reload --port 8000   (depuis le dossier backend/)
 Documentation interactive : http://localhost:8000/docs
@@ -18,7 +18,7 @@ from anm.exemples import (MATRICES_PREDEFINIES, EXEMPLE_MAL_CONDITIONNE, equatio
 
 app = FastAPI(
     title="Analyse Numérique Matricielle — API",
-    description="Algorithmes du cours du Pr. TEMGOUA : Gauss, LU, Cholesky, QR, moindres "
+    description="Algorithmes d'analyse numérique matricielle : Gauss, LU, Cholesky, QR, moindres "
                 "carrés, Jacobi, Gauss-Seidel, gradient et gradient conjugué.",
     version=anm.__version__,
 )

@@ -52,13 +52,6 @@ import { LayoutService } from '@/app/pages/service/service/layout.service';
                     <app-configurator />
                 </div>
             </div>
-            <div class="layout-topbar-menu hidden lg:block">
-                <div class="layout-topbar-menu-content">
-                    <span class="flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1.5 text-sm font-medium text-primary">
-                        <i class="pi pi-book"></i> Cours du Pr. TEMGOUA
-                    </span>
-                </div>
-            </div>
         </div>
     </div>`
 })

@@ -3,7 +3,7 @@ import { Title } from '@angular/platform-browser';
 import { RouterStateSnapshot, TitleStrategy } from '@angular/router';
 
 export const NOM_APPLICATION = 'Analyse Numérique Matricielle';
-const TITRE_PAR_DEFAUT = `${NOM_APPLICATION} – Pr. TEMGOUA`;
+const TITRE_PAR_DEFAUT = NOM_APPLICATION;
 
 @Injectable({ providedIn: 'root' })
 export class TitreStrategy extends TitleStrategy {
