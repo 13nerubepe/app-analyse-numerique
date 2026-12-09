@@ -9,6 +9,5 @@ export const AppConstantRoute = {
     QR_PATH: 'qr',
     MoindresCarres_PATH: 'moindres-carres',
     Iteratives_PATH: 'iteratives',
-    Chaleur_PATH: 'chaleur',
     Resultat_PATH: 'resultat',
 };

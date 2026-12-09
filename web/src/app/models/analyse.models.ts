@@ -63,8 +63,3 @@ export interface ResultatIteratives {
   alphaOptimal: number | null; alphaMax: number | null;
   solutionExacte: Vecteur; resultats: ResultatIteratif[]; erreurs: string[];
 }
-
-export interface ResultatChaleur {
-  source: string; x: Vecteur; u: Vecteur; xExact: Vecteur; uExact: Vecteur;
-  erreurMax: number; conditionnement: number; iterations: number | null; converge: boolean;
-}

@@ -105,7 +105,6 @@ prend alors 30 à 60 secondes.
 | GET  | `/api/qr/stabilite?n=10` | perte d'orthogonalité sur la matrice de Hilbert |
 | POST | `/api/moindres-carres` | régression polynomiale (QR et équation normale) |
 | POST | `/api/iteratives` | Jacobi, Gauss-Seidel, gradient, gradient conjugué |
-| POST | `/api/chaleur` | équation de la chaleur −u″ = f |
 
 ## Tests
 

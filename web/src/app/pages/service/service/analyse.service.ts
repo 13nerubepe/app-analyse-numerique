@@ -5,7 +5,7 @@ import { Observable, catchError, shareReplay, throwError } from 'rxjs';
 import { environment } from '@/environments/environment';
 import { Matrice, Vecteur } from '@/app/pages/analyse/outils/matrice';
 import {
-    Diagnostic, Exemple, MethodeIterative, Perturbation, ResultatChaleur, ResultatCholesky, ResultatGauss,
+    Diagnostic, Exemple, MethodeIterative, Perturbation, ResultatCholesky, ResultatGauss,
     ResultatIteratives, ResultatLU, ResultatMoindresCarres, ResultatQR, ResultatTriangulaire, StabiliteQR,
 } from '@/app/models/analyse.models';
 
@@ -66,9 +66,6 @@ export class AnalyseService {
     return this.post<ResultatIteratives>('iteratives', corps);
   }
 
-  chaleur(source: string, N: number, methode: string) {
-    return this.post<ResultatChaleur>('chaleur', { source, N, methode });
-  }
 }
 
 /** Transforme une erreur HTTP en message lisible. */

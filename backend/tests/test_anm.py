@@ -4,7 +4,7 @@ import pytest
 import anm
 from anm.exemples import (EXEMPLE_MAL_CONDITIONNE, EXERCICE_DIAGONALISATION,
                           EXEMPLE_CHANGEMENT_BASE, laplacien_1d,
-                          conditionnement_laplacien_theorique, equation_chaleur)
+                          conditionnement_laplacien_theorique)
 
 rng = np.random.default_rng(0)
 
@@ -168,13 +168,6 @@ def test_gc_converge_en_n_iterations():
     A = laplacien_1d(30, h_carre=False)
     res = anm.gradient_conjugue(A, np.ones(30), eps=1e-10)
     assert res.iterations <= 30
-
-
-def test_chaleur():
-    # -u'' = pi² sin(pi x)  =>  u = sin(pi x)
-    x, A, b = equation_chaleur(lambda t: np.pi ** 2 * np.sin(np.pi * t), 50)
-    u = anm.resoudre_cholesky(A, b)
-    assert np.max(np.abs(u - np.sin(np.pi * x))) < 1e-3
 
 
 # ---------------- Normes ----------------

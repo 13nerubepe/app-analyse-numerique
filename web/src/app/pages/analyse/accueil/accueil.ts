@@ -69,8 +69,7 @@ export class AccueilComponent implements OnInit {
         { section: 'Chapitre 5.3', titre: 'Cholesky', lien: '/cholesky', icone: 'pi pi-shield', texte: 'A = BBᵀ pour A symétrique définie positive (Algorithme 6).', cout: '≈ n³/6' },
         { section: 'Chapitres 5.4 et 6.2', titre: 'Décomposition QR', lien: '/qr', icone: 'pi pi-objects-column', texte: 'Gram-Schmidt et Householder (Algorithme 7), comparaison de stabilité.', cout: '≈ mn² − n³/3' },
         { section: 'Chapitre 6', titre: 'Moindres carrés', lien: '/moindres-carres', icone: 'pi pi-chart-scatter', texte: 'Équation normale et méthode QR, régression polynomiale sur vos données.', cout: '' },
-        { section: 'Chapitres 7 à 9', titre: 'Méthodes itératives', lien: '/iteratives', icone: 'pi pi-sync', texte: 'Jacobi, Gauss-Seidel, gradient, gradient conjugué (préconditionné).', cout: '≈ n² / itération' },
-        { section: 'Exemple 4.1.1', titre: 'Équation de la chaleur', lien: '/chaleur', icone: 'pi pi-sun', texte: '−u″ = f sur ]0,1[ discrétisée par le laplacien, résolue par la méthode de votre choix.', cout: '' }
+        { section: 'Chapitres 7 à 9', titre: 'Méthodes itératives', lien: '/iteratives', icone: 'pi pi-sync', texte: 'Jacobi, Gauss-Seidel, gradient, gradient conjugué (préconditionné).', cout: '≈ n² / itération' }
     ];
 
     ngOnInit() {

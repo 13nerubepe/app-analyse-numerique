@@ -113,18 +113,6 @@ export const appRoutes: Routes = [
                 loadComponent: () => import('./app/pages/analyse/iteratives/iteratives-resultat').then((c) => c.IterativesResultat),
                 data: { breadcrumb: 'Résultats' }
             },
-            {
-                path: 'chaleur',
-                title: 'Équation de la chaleur',
-                loadComponent: () => import('./app/pages/analyse/chaleur/chaleur-saisie').then((c) => c.ChaleurSaisie),
-                data: { breadcrumb: 'Équation de la chaleur' }
-            },
-            {
-                path: `chaleur/${AppConstantRoute.Resultat_PATH}`,
-                title: 'Résultats · Équation de la chaleur',
-                loadComponent: () => import('./app/pages/analyse/chaleur/chaleur-resultat').then((c) => c.ChaleurResultat),
-                data: { breadcrumb: 'Résultats' }
-            },
         ]
     },
     { path: 'notfound', component: Notfound, title: 'Page introuvable' },

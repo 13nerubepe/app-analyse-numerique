@@ -11,15 +11,6 @@ def laplacien_1d(N, h_carre=True):
     return A
 
 
-def equation_chaleur(f, N):
-    """Discrétise −u'' = f sur ]0,1[, u(0) = u(1) = 0 (Exemple 4.1.1).
-
-    Renvoie (x_interieurs, A_h, b_h).
-    """
-    x = np.arange(1, N + 1) / (N + 1)
-    return x, laplacien_1d(N), f(x)
-
-
 def conditionnement_laplacien_theorique(N):
     """κ₂(A_h) = sin²(Nπ/(2(N+1))) / sin²(π/(2(N+1)))  (Exemple 4.3.2)."""
     return np.sin(N * np.pi / (2 * (N + 1))) ** 2 / np.sin(np.pi / (2 * (N + 1))) ** 2

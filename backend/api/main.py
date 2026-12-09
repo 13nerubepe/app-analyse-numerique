@@ -13,8 +13,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 import anm
-from anm.exemples import (MATRICES_PREDEFINIES, EXEMPLE_MAL_CONDITIONNE, equation_chaleur,
-                          conditionnement_laplacien_theorique)
+from anm.exemples import MATRICES_PREDEFINIES, EXEMPLE_MAL_CONDITIONNE
 
 app = FastAPI(
     title="Analyse Numérique Matricielle — API",
@@ -136,20 +135,6 @@ class RequeteIteratives(RequeteSysteme):
     alpha: Optional[float] = Field(None, gt=0)
 
 
-SOURCES = {
-    "sin": ("f(x) = π² sin(πx)  →  u = sin(πx)",
-            lambda x: np.pi ** 2 * np.sin(np.pi * x), lambda x: np.sin(np.pi * x)),
-    "constante": ("f(x) = 1  →  u = x(1−x)/2",
-                  lambda x: np.ones_like(x), lambda x: x * (1 - x) / 2),
-    "x2": ("f(x) = 12x²  →  u = x(1−x³)", lambda x: 12 * x ** 2, lambda x: x * (1 - x ** 3)),
-}
-
-
-class RequeteChaleur(BaseModel):
-    source: Literal["sin", "constante", "x2"] = "sin"
-    N: int = Field(50, ge=2, le=1000)
-    methode: Literal["cholesky", "gauss", "gradient-conjugue", "gc-preconditionne",
-                     "gauss-seidel", "jacobi"] = "cholesky"
 
 
 # --------------------------------------------------------------------------
@@ -347,30 +332,3 @@ def iteratives(req: RequeteIteratives):
         "erreurs": erreurs,
     }
 
-
-@app.post("/api/chaleur")
-def chaleur(req: RequeteChaleur):
-    """Équation de la chaleur stationnaire −u'' = f, u(0) = u(1) = 0 (Exemple 4.1.1)."""
-    libelle, f, uex = SOURCES[req.source]
-    x, A, b = equation_chaleur(f, req.N)
-    iterations, converge = None, True
-    if req.methode == "cholesky":
-        u = anm.resoudre_cholesky(A, b)
-    elif req.methode == "gauss":
-        u = anm.gauss(A, b)
-    else:
-        fn = {"gradient-conjugue": anm.gradient_conjugue,
-              "gc-preconditionne": anm.gradient_conjugue_preconditionne,
-              "gauss-seidel": anm.gauss_seidel, "jacobi": anm.jacobi}[req.methode]
-        r = fn(A, b, eps=1e-8, kmax=50_000, relatif=True)
-        u, iterations, converge = r.x, r.iterations, bool(r.converge)
-    xf = np.linspace(0, 1, 300)
-    return {
-        "source": libelle,
-        "x": tab(np.concatenate([[0], x, [1]])),
-        "u": tab(np.concatenate([[0], u, [0]])),
-        "xExact": tab(xf), "uExact": tab(uex(xf)),
-        "erreurMax": float(np.max(np.abs(u - uex(x)))),
-        "conditionnement": float(conditionnement_laplacien_theorique(req.N)),
-        "iterations": iterations, "converge": converge,
-    }

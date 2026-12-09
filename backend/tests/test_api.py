@@ -76,11 +76,6 @@ def test_iteratives():
     assert d["resultats"] == [] and d["erreurs"]
 
 
-def test_chaleur():
-    for m in ["cholesky", "gauss", "gradient-conjugue", "gauss-seidel"]:
-        d = post("/api/chaleur", source="sin", N=40, methode=m)
-        assert d["erreurMax"] < 1e-3 and d["converge"]
-
 
 def test_perturbation():
     d = client.get("/api/perturbation").json()

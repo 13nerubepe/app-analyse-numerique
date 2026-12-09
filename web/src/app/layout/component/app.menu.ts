@@ -52,10 +52,6 @@ export class AppMenu {
                     { label: 'Moindres carrés', icon: 'pi pi-fw pi-chart-scatter', routerLink: ['/moindres-carres'], routerLinkActiveOptions: SOUS_ROUTES },
                     { label: 'Méthodes itératives', icon: 'pi pi-fw pi-sync', routerLink: ['/iteratives'], routerLinkActiveOptions: SOUS_ROUTES }
                 ]
-            },
-            {
-                label: 'Application',
-                items: [{ label: 'Équation de la chaleur', icon: 'pi pi-fw pi-sun', routerLink: ['/chaleur'], routerLinkActiveOptions: SOUS_ROUTES }]
             }
         ];
     }
