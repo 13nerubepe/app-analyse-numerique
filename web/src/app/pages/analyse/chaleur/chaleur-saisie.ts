@@ -27,8 +27,7 @@ export const METHODES_CHALEUR = [
     imports: [FormsModule, Select, Slider, EnteteModule, OptionsCartes, BarreAction],
     template: `
         <div class="flex flex-col gap-6">
-            <app-entete-module section="Application" titre="Équation de la chaleur" icone="pi pi-sun" module="chaleur" [etape]="1"
-                description="Température stationnaire d'une tige dont les extrémités sont plongées dans la glace (Exemple 4.1.1), discrétisée par différences finies." />
+            <app-entete-module section="Application" titre="Équation de la chaleur" icone="pi pi-sun" module="chaleur" [etape]="1" />
 
             <div class="overflow-x-auto rounded-xl border border-primary-200 bg-primary/5 px-5 py-4 font-mono text-sm text-primary dark:border-primary-800">
                 −u″(x) = f(x) sur ]0, 1[, u(0) = u(1) = 0 ⟶ Aₕ Uₕ = bₕ, Aₕ = (1/h²) tridiag(−1, 2, −1)

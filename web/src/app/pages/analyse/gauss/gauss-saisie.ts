@@ -15,8 +15,7 @@ export interface EntreeGauss extends Systeme { pivot: 'partiel' | 'aucun'; }
     imports: [EnteteModule, SaisieSysteme, OptionsCartes, BarreAction],
     template: `
         <div class="flex flex-col gap-6">
-            <app-entete-module section="Méthodes directes" titre="Pivot de Gauss" icone="pi pi-th-large" module="gauss" [etape]="1"
-                description="Réduction du système Ax = b à une forme triangulaire supérieure par opérations sur les lignes, puis résolution par remontée (section 5.1)." />
+            <app-entete-module section="Méthodes directes" titre="Pivot de Gauss" icone="pi pi-th-large" module="gauss" [etape]="1" />
 
             <app-saisie-systeme exempleDefaut="Pivot nul (nécessite une permutation)" [initial]="precedent" (systeme)="systeme.set($event)" />
 

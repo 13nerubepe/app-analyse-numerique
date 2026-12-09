@@ -24,8 +24,7 @@ export interface EntreeMoindresCarres {
     imports: [FormsModule, InputNumber, Slider, Textarea, EnteteModule, OptionsCartes, BarreAction],
     template: `
         <div class="flex flex-col gap-6">
-            <app-entete-module section="Moindres carrés & itératives" titre="Moindres carrés" icone="pi pi-chart-scatter" module="moindres-carres" [etape]="1"
-                description="Régression polynomiale : on cherche P de degré k minimisant ‖Ax − b‖₂, par la méthode QR et par l'équation normale (chapitre 6, Exemple 4.2.1)." />
+            <app-entete-module section="Moindres carrés & itératives" titre="Moindres carrés" icone="pi pi-chart-scatter" module="moindres-carres" [etape]="1" />
 
             <div class="card !mb-0 flex flex-col gap-4">
                 <h2 class="!m-0 !text-lg !font-semibold">Source des données</h2>

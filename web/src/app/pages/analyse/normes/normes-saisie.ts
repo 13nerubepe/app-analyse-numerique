@@ -18,8 +18,7 @@ export interface EntreeNormes { A: Matrice; }
     imports: [Panel, EnteteModule, SaisieSysteme, TableauMatrice, BarreAction],
     template: `
         <div class="flex flex-col gap-6">
-            <app-entete-module section="Fondamentaux" titre="Normes & conditionnement" icone="pi pi-gauge" module="normes" [etape]="1"
-                description="Analyse d'une matrice : propriétés, normes subordonnées, spectre, conditionnement et méthode de résolution conseillée (chapitres 2 à 4)." />
+            <app-entete-module section="Fondamentaux" titre="Normes & conditionnement" icone="pi pi-gauge" module="normes" [etape]="1" />
 
             <app-saisie-systeme [avecB]="false" exempleDefaut="Mal conditionnée (Exemple 4.3.1)" [initial]="initial" (systeme)="systeme.set($event)" />
 

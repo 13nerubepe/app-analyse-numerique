@@ -20,8 +20,7 @@ import { EntreeGauss } from './gauss-saisie';
     imports: [RouterLink, Button, ButtonDirective, Tabs, TabList, Tab, TabPanels, TabPanel, Tag, EnteteModule, Indicateurs, TableauMatrice, ResultatAbsent],
     template: `
         <div class="flex flex-col gap-6">
-            <app-entete-module section="Méthodes directes" titre="Pivot de Gauss" icone="pi pi-th-large" module="gauss" [etape]="2"
-                description="Résultat de l'élimination de Gauss et de la remontée.">
+            <app-entete-module section="Méthodes directes" titre="Pivot de Gauss" icone="pi pi-th-large" module="gauss" [etape]="2">
                 <a pButton routerLink="/gauss" icon="pi pi-pencil" label="Modifier les données" severity="secondary" [outlined]="true"></a>
                 <p-button icon="pi pi-print" label="Imprimer" severity="secondary" [text]="true" (onClick)="imprimer()" />
             </app-entete-module>

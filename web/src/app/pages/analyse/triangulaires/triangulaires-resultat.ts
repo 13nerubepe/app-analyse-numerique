@@ -18,8 +18,7 @@ import { EntreeTriangulaire } from './triangulaires-saisie';
     imports: [RouterLink, Button, ButtonDirective, EnteteModule, Indicateurs, TableauMatrice, ResultatAbsent],
     template: `
         <div class="flex flex-col gap-6">
-            <app-entete-module section="Fondamentaux" titre="Systèmes triangulaires" icone="pi pi-sort-amount-down" module="triangulaires" [etape]="2"
-                [description]="'Solution obtenue par ' + (calcul?.entree?.type === 'superieure' ? 'remontée.' : 'descente.')">
+            <app-entete-module section="Fondamentaux" titre="Systèmes triangulaires" icone="pi pi-sort-amount-down" module="triangulaires" [etape]="2">
                 <a pButton routerLink="/triangulaires" icon="pi pi-pencil" label="Modifier les données" severity="secondary" [outlined]="true"></a>
                 <p-button icon="pi pi-print" label="Imprimer" severity="secondary" [text]="true" (onClick)="imprimer()" />
             </app-entete-module>

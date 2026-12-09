@@ -19,8 +19,7 @@ import { EntreeMoindresCarres } from './moindres-carres-saisie';
     imports: [RouterLink, Button, ButtonDirective, Tabs, TabList, Tab, TabPanels, TabPanel, EnteteModule, Indicateurs, Graphique, ResultatAbsent],
     template: `
         <div class="flex flex-col gap-6">
-            <app-entete-module section="Moindres carrés & itératives" titre="Moindres carrés" icone="pi pi-chart-scatter" module="moindres-carres" [etape]="2"
-                description="Polynôme des moindres carrés et comparaison des deux méthodes de résolution.">
+            <app-entete-module section="Moindres carrés & itératives" titre="Moindres carrés" icone="pi pi-chart-scatter" module="moindres-carres" [etape]="2">
                 <a pButton routerLink="/moindres-carres" icon="pi pi-pencil" label="Modifier les données" severity="secondary" [outlined]="true"></a>
                 <p-button icon="pi pi-print" label="Imprimer" severity="secondary" [text]="true" (onClick)="imprimer()" />
             </app-entete-module>

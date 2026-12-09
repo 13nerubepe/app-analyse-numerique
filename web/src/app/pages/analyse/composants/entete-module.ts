@@ -1,7 +1,7 @@
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-// En-tête d'un module : icône, titre, description, étapes « Données → Résultats » et actions (boutons projetés)
+// En-tête d'un module : icône, titre, étapes « Données → Résultats » et actions (boutons projetés)
 @Component({
     selector: 'app-entete-module',
     standalone: true,
@@ -16,7 +16,6 @@ import { RouterLink } from '@angular/router';
                     <div class="min-w-0">
                         <span class="text-xs font-semibold uppercase tracking-wide text-muted-color">{{ section() }}</span>
                         <h1 class="!m-0 !text-xl !font-semibold">{{ titre() }}</h1>
-                        @if (description()) { <p class="!m-0 !mt-1 max-w-3xl text-sm text-muted-color">{{ description() }}</p> }
                     </div>
                 </div>
                 <div class="flex flex-wrap gap-2"><ng-content /></div>
@@ -50,7 +49,6 @@ export class EnteteModule {
     section = input.required<string>();
     titre = input.required<string>();
     icone = input('pi pi-calculator');
-    description = input('');
     module = input.required<string>();
     etape = input<1 | 2>(1);
 }

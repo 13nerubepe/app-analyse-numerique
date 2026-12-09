@@ -15,8 +15,7 @@ export interface EntreeLU extends Systeme { variante: 'plu' | 'lu'; }
     imports: [EnteteModule, SaisieSysteme, OptionsCartes, BarreAction],
     template: `
         <div class="flex flex-col gap-6">
-            <app-entete-module section="Méthodes directes" titre="Décomposition LU" icone="pi pi-clone" module="lu" [etape]="1"
-                description="Factorisation A = LU (ou PA = LU) calculée une seule fois, puis résolution par descente et remontée — idéale pour plusieurs seconds membres (section 5.2)." />
+            <app-entete-module section="Méthodes directes" titre="Décomposition LU" icone="pi pi-clone" module="lu" [etape]="1" />
 
             <app-saisie-systeme [initial]="precedent" (systeme)="systeme.set($event)" />
 

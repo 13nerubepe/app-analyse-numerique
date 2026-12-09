@@ -19,8 +19,7 @@ import { formater } from '../outils/matrice';
     imports: [RouterLink, Button, ButtonDirective, Tabs, TabList, Tab, TabPanels, TabPanel, EnteteModule, Indicateurs, TableauMatrice, ResultatAbsent],
     template: `
         <div class="flex flex-col gap-6">
-            <app-entete-module section="Méthodes directes" titre="Méthode de Cholesky" icone="pi pi-shield" module="cholesky" [etape]="2"
-                description="Facteur B de la décomposition A = BBᵀ et solution du système.">
+            <app-entete-module section="Méthodes directes" titre="Méthode de Cholesky" icone="pi pi-shield" module="cholesky" [etape]="2">
                 <a pButton routerLink="/cholesky" icon="pi pi-pencil" label="Modifier les données" severity="secondary" [outlined]="true"></a>
                 <p-button icon="pi pi-print" label="Imprimer" severity="secondary" [text]="true" (onClick)="imprimer()" />
             </app-entete-module>

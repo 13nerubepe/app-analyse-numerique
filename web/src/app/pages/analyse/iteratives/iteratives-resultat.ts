@@ -22,8 +22,7 @@ import { EntreeIteratives } from './iteratives-saisie';
     imports: [RouterLink, Button, ButtonDirective, Message, Tabs, TabList, Tab, TabPanels, TabPanel, Tag, EnteteModule, Indicateurs, Graphique, TableauMatrice, ResultatAbsent],
     template: `
         <div class="flex flex-col gap-6">
-            <app-entete-module section="Moindres carrés & itératives" titre="Méthodes itératives" icone="pi pi-sync" module="iteratives" [etape]="2"
-                description="Comparaison des méthodes sur le système saisi.">
+            <app-entete-module section="Moindres carrés & itératives" titre="Méthodes itératives" icone="pi pi-sync" module="iteratives" [etape]="2">
                 <a pButton routerLink="/iteratives" icon="pi pi-pencil" label="Modifier les données" severity="secondary" [outlined]="true"></a>
                 <p-button icon="pi pi-print" label="Imprimer" severity="secondary" [text]="true" (onClick)="imprimer()" />
             </app-entete-module>

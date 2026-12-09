@@ -21,8 +21,7 @@ const SUP = '4 2 -1 1\n0 5 3 -2\n0 0 6 4\n0 0 0 7';
     imports: [FormsModule, Textarea, EnteteModule, OptionsCartes, BarreAction],
     template: `
         <div class="flex flex-col gap-6">
-            <app-entete-module section="Fondamentaux" titre="Systèmes triangulaires" icone="pi pi-sort-amount-down" module="triangulaires" [etape]="1"
-                description="Résolution directe d'un système triangulaire en ≈ n²/2 opérations (Algorithmes 2 et 3)." />
+            <app-entete-module section="Fondamentaux" titre="Systèmes triangulaires" icone="pi pi-sort-amount-down" module="triangulaires" [etape]="1" />
 
             <div class="card !mb-0 flex flex-col gap-4">
                 <h2 class="!m-0 !text-lg !font-semibold">Type de système</h2>

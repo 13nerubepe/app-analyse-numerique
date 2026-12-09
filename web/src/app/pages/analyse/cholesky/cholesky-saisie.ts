@@ -13,8 +13,7 @@ import { SaisieSysteme, Systeme } from '../composants/saisie-systeme';
     imports: [Message, EnteteModule, SaisieSysteme, BarreAction],
     template: `
         <div class="flex flex-col gap-6">
-            <app-entete-module section="Méthodes directes" titre="Méthode de Cholesky" icone="pi pi-shield" module="cholesky" [etape]="1"
-                description="Pour A symétrique définie positive : A = B Bᵀ avec B triangulaire inférieure à diagonale strictement positive (Théorème 5.3)." />
+            <app-entete-module section="Méthodes directes" titre="Méthode de Cholesky" icone="pi pi-shield" module="cholesky" [etape]="1" />
 
             <app-saisie-systeme exempleDefaut="Symétrique définie positive 3×3" [initial]="precedent" (systeme)="systeme.set($event)" />
 

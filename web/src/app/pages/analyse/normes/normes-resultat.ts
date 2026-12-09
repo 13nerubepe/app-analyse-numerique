@@ -20,8 +20,7 @@ import { EntreeNormes } from './normes-saisie';
     imports: [RouterLink, Button, ButtonDirective, Message, Tag, EnteteModule, Indicateurs, TableauMatrice, ResultatAbsent],
     template: `
         <div class="flex flex-col gap-6">
-            <app-entete-module section="Fondamentaux" titre="Normes & conditionnement" icone="pi pi-gauge" module="normes" [etape]="2"
-                description="Diagnostic complet de la matrice.">
+            <app-entete-module section="Fondamentaux" titre="Normes & conditionnement" icone="pi pi-gauge" module="normes" [etape]="2">
                 <a pButton routerLink="/normes" icon="pi pi-pencil" label="Modifier les données" severity="secondary" [outlined]="true"></a>
                 <p-button icon="pi pi-print" label="Imprimer" severity="secondary" [text]="true" (onClick)="imprimer()" />
             </app-entete-module>

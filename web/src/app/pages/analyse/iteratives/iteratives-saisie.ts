@@ -32,8 +32,7 @@ export const METHODES: { id: MethodeIterative; nom: string; detail: string; icon
     imports: [FormsModule, Checkbox, InputNumber, Slider, ToggleSwitch, EnteteModule, SaisieSysteme, BarreAction],
     template: `
         <div class="flex flex-col gap-6">
-            <app-entete-module section="Moindres carrés & itératives" titre="Méthodes itératives" icone="pi pi-sync" module="iteratives" [etape]="1"
-                description="Construction d'une suite xₖ → x par décomposition régulière A = M − N ou par méthode de descente. Comparez plusieurs méthodes sur le même système (chapitres 7 à 9)." />
+            <app-entete-module section="Moindres carrés & itératives" titre="Méthodes itératives" icone="pi pi-sync" module="iteratives" [etape]="1" />
 
             <app-saisie-systeme exempleDefaut="Symétrique définie positive 4×4 (bien conditionnée)" [initial]="precedent" (systeme)="systeme.set($event)" />
 

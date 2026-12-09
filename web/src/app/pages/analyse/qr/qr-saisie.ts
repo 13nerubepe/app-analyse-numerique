@@ -16,8 +16,7 @@ export interface EntreeQR { A: Matrice; methode: 'householder' | 'gram-schmidt';
     imports: [EnteteModule, SaisieSysteme, OptionsCartes, BarreAction],
     template: `
         <div class="flex flex-col gap-6">
-            <app-entete-module section="Méthodes directes" titre="Décomposition QR" icone="pi pi-objects-column" module="qr" [etape]="1"
-                description="A = QR avec Q orthogonale et R triangulaire supérieure. A peut être rectangulaire (m ≥ n) — sections 5.4 et 6.2." />
+            <app-entete-module section="Méthodes directes" titre="Décomposition QR" icone="pi pi-objects-column" module="qr" [etape]="1" />
 
             <app-saisie-systeme [avecB]="false" [carree]="false" exempleDefaut="Exercice 1.3.1 (valeurs propres 1, 3, −5)"
                 [initial]="initial" (systeme)="systeme.set($event)" />

@@ -18,8 +18,7 @@ import { EntreeChaleur, METHODES_CHALEUR } from './chaleur-saisie';
     imports: [RouterLink, Button, ButtonDirective, EnteteModule, Indicateurs, Graphique, ResultatAbsent],
     template: `
         <div class="flex flex-col gap-6">
-            <app-entete-module section="Application" titre="Équation de la chaleur" icone="pi pi-sun" module="chaleur" [etape]="2"
-                [description]="calcul?.resultat?.source ?? ''">
+            <app-entete-module section="Application" titre="Équation de la chaleur" icone="pi pi-sun" module="chaleur" [etape]="2">
                 <a pButton routerLink="/chaleur" icon="pi pi-pencil" label="Modifier les données" severity="secondary" [outlined]="true"></a>
                 <p-button icon="pi pi-print" label="Imprimer" severity="secondary" [text]="true" (onClick)="imprimer()" />
             </app-entete-module>

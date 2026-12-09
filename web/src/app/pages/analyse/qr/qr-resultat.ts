@@ -23,8 +23,7 @@ import { EntreeQR } from './qr-saisie';
     imports: [FormsModule, RouterLink, Button, ButtonDirective, Slider, Tabs, TabList, Tab, TabPanels, TabPanel, Tag, EnteteModule, Indicateurs, TableauMatrice, ResultatAbsent],
     template: `
         <div class="flex flex-col gap-6">
-            <app-entete-module section="Méthodes directes" titre="Décomposition QR" icone="pi pi-objects-column" module="qr" [etape]="2"
-                description="Facteurs Q et R, et comparaison de stabilité des deux méthodes.">
+            <app-entete-module section="Méthodes directes" titre="Décomposition QR" icone="pi pi-objects-column" module="qr" [etape]="2">
                 <a pButton routerLink="/qr" icon="pi pi-pencil" label="Modifier les données" severity="secondary" [outlined]="true"></a>
                 <p-button icon="pi pi-print" label="Imprimer" severity="secondary" [text]="true" (onClick)="imprimer()" />
             </app-entete-module>
